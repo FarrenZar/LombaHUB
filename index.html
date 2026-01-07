@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal Lomba Nasional & Internasional</title>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <style>
+        /* =====================
+           RESET & BASE STYLE
+        ====================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', 'Segoe UI', sans-serif;
+        }
+
+        :root {
+            --bg-primary: #0f172a;
+            --bg-secondary: #020617;
+            --bg-card: #111827;
+            --accent: #38bdf8;
+            --accent-soft: #0ea5e9;
+            --text-primary: #e5e7eb;
+            --text-secondary: #9ca3af;
+            --success: #22c55e;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --border: #1f2933;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: linear-gradient(180deg, var(--bg-secondary), var(--bg-primary));
+            color: var(--text-primary);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* =====================
+           HEADER & NAVBAR
+        ====================== */
+        header {
+            background: rgba(2, 6, 23, 0.85);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar {
+            max-width: 1400px;
+            margin: auto;
+            padding: 16px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--accent);
+            letter-spacing: 0.5px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 24px;
+        }
+
+        nav ul li a {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            transition: color 0.2s ease;
+        }
+
+        nav ul li a:hover {
+            color: var(--accent);
+        }
+
+
+        /* =====================
+           HERO SECTION (ENHANCED)
+        ====================== */
+        .hero {
+            width: 100%;
+            position: relative;
+            padding: 64px 0 48px;
+            overflow: hidden;
+            background: linear-gradient(180deg, rgba(14, 165, 233, 0.02), transparent 40%);
+        }
+
+        /* decorative shapes */
+        .hero::before {
+            content: '';
+            position: absolute;
+            right: -120px;
+            top: -40px;
+            width: 420px;
+            height: 420px;
+            background: radial-gradient(circle at 30% 30%, rgba(56, 189, 248, 0.12), rgba(14, 165, 233, 0.02));
+            transform: rotate(18deg);
+            filter: blur(28px);
+            pointer-events: none;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            left: -180px;
+            bottom: -80px;
+            width: 360px;
+            height: 360px;
+            background: radial-gradient(circle at 70% 70%, rgba(56, 189, 248, 0.08), transparent 50%);
+            transform: rotate(-10deg);
+            filter: blur(36px);
+            pointer-events: none;
+        }
+
+        .hero-inner {
+            max-width: 1400px;
+            margin: auto;
+            padding: 16px 24px;
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 36px;
+            align-items: center;
+        }
+
+        /* Ensure anchor targets are visible below sticky header */
+        .hero-inner,
+        .footer-contact {
+            scroll-margin-top: 92px;
+        }
+
+        .kicker {
+            display: inline-block;
+            background: rgba(56, 189, 248, 0.08);
+            color: var(--accent);
+            padding: 6px 10px;
+            border-radius: 999px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            margin-bottom: 12px;
+        }
+
+        .hero-text h1 {
+            font-size: 2.6rem;
+            line-height: 1.12;
+            margin-bottom: 14px;
+        }
+
+        .hero-text h1 span {
+            color: var(--accent);
+        }
+
+        .hero-text p {
+            color: var(--text-secondary);
+            font-size: 1.02rem;
+            margin-bottom: 18px;
+            max-width: 62ch;
+        }
+
+        .hero-search {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 14px;
+        }
+
+        .hero-search input[type="search"] {
+            flex: 1;
+            padding: 12px 14px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            background: rgba(2, 6, 23, 0.6);
+            color: var(--text-primary);
+            font-size: 0.95rem;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 8px;
+        }
+
+        .btn {
+            padding: 12px 22px;
+            border-radius: 10px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            transition: all 0.2s ease;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent), var(--accent-soft));
+            color: #020617;
+        }
+
+        .btn-primary:hover {
+            opacity: 0.9;
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--text-primary);
+            border: 1px solid var(--border);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .hero-card {
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.01));
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            border-radius: 16px;
+            padding: 22px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            backdrop-filter: blur(6px);
+        }
+
+        .hero-card h3 {
+            font-size: 1.1rem;
+        }
+
+        .hero-card p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .stat {
+            background: rgba(255, 255, 255, 0.02);
+            padding: 10px 12px;
+            border-radius: 12px;
+            font-size: 0.9rem;
+            color: var(--text-primary);
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        /* =====================
+           FILTER SECTION
+        ====================== */
+        .filters {
+            max-width: 1400px;
+            margin: auto;
+            padding: 20px 24px;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+        }
+
+        .filter-box {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 14px 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .filter-box label {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+        }
+
+        .filter-box select,
+        .filter-box input {
+            background: #020617;
+            border: 1px solid var(--border);
+            color: var(--text-primary);
+            padding: 8px 10px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+        }
+
+        /* =====================
+           MAIN CONTENT
+        ====================== */
+        main {
+            width: 100%;
+            max-width: none;
+            margin: 0;
+            padding: 30px 40px 80px;
+        }
+
+        .section-title {
+            font-size: 1.6rem;
+            margin-bottom: 12px;
+            color: var(--accent);
+        }
+
+        /* Layout: 4 vertical sections (columns) each containing 4 competitions */
+        .sections-columns {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+            align-items: start;
+        }
+
+        .section-column {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .section-column .section-header {
+            background: linear-gradient(90deg, rgba(56, 189, 248, 0.06), rgba(14, 165, 233, 0.04));
+            border: 1px solid var(--border);
+            padding: 12px 14px;
+            border-radius: 12px;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .competition-list {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .competition-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 22px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            transition: transform 0.2s ease, border-color 0.2s ease;
+        }
+
+        .competition-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--accent);
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-size: 0.7rem;
+            font-weight: 600;
+        }
+
+        .badge-school {
+            background: rgba(56, 189, 248, 0.15);
+            color: var(--accent);
+        }
+
+        .badge-univ {
+            background: rgba(34, 197, 94, 0.15);
+            color: var(--success);
+        }
+
+        .badge-national {
+            background: rgba(245, 158, 11, 0.15);
+            color: var(--warning);
+        }
+
+        .competition-card h4 {
+            font-size: 1.1rem;
+        }
+
+        .competition-card p {
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            line-height: 1.5;
+        }
+
+        .card-footer {
+            margin-top: auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .deadline {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+        }
+
+        /* =====================
+           MODAL DETAIL
+        ====================== */
+        .modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(2, 6, 23, 0.7);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            max-width: 600px;
+            width: 90%;
+            padding: 28px;
+            position: relative;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            cursor: pointer;
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+        }
+
+        /* =====================
+           FOOTER
+        ====================== */
+        footer {
+            margin-top: auto;
+            border-top: 1px solid rgba(255, 255, 255, 0.03);
+            background: linear-gradient(180deg, #020617, #070812);
+            font-family: 'Segoe UI', 'Poppins', sans-serif;
+            color: var(--text-secondary);
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: auto;
+            padding: 32px 24px;
+            display: grid;
+            grid-template-columns: 1.6fr 0.9fr 1fr;
+            gap: 24px;
+            align-items: start;
+        }
+
+        .footer-brand strong {
+            display: block;
+            font-size: 1.1rem;
+            color: var(--accent);
+            margin-bottom: 6px;
+        }
+
+        .footer-brand p {
+            font-size: 0.95rem;
+            color: var(--text-primary);
+            margin-bottom: 10px;
+            line-height: 1.45;
+        }
+
+        .footer-links strong {
+            position: relative;
+            gap: 5px;
+            display: grid;
+            gap: 30px;
+            margin-left: 50px;
+        }
+
+        .footer-links a {
+            display: block;
+            color: rgb(212, 211, 211);
+            font-size: 3rem;
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+        }
+
+        .footer-contact p {
+            font-size: 0.92rem;
+            margin: 6px 0;
+        }
+
+        .map-embed iframe {
+            width: 100%;
+            height: 200px;
+            border: 0;
+            border-radius: 10px;
+        }
+
+        /* =====================
+           RESPONSIVE
+        ====================== */
+        @media (max-width: 900px) {
+            .hero {
+                grid-template-columns: 1fr;
+            }
+
+            .filters {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+
+            .sections-columns {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .filters {
+                grid-template-columns: 1fr;
+                gap: 12px;
+            }
+
+            .sections-columns {
+                grid-template-columns: 1fr;
+                padding: 0 12px;
+            }
+
+            .hero {
+                padding: 40px 16px;
+            }
+
+            .map-embed iframe {
+                height: 220px;
+            }
+        }
+    </style>
+</head>
+
+<body id="top">
+
+    <header data-aos="zoom-in-up" data-aos-duration="400">
+        <div class="navbar">
+            <div class="logo">LombaHub</div>
+            <nav>
+                <ul>
+                    <li><a href="#top">Beranda</a></li>
+                    <li><a href="#body">Sekolah</a></li>
+                    <li><a href="#body">Universitas</a></li>
+                    <li><a href="#body">Nasional</a></li>
+                    <li><a href="#about">Tentang</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section data-aos="zoom-out-down" data-aos-duration="500" class="hero" aria-label="Hero - Penyedia Informasi Lomba">
+        <div class="hero-inner">
+            <div class="hero-text">
+                <div class="kicker">Raihlah prestasi mu di saat ini</div>
+                <h1>Portal <span>Informasi Lomba</span> Terpercaya</h1>
+                <p>Semua informasi lomba sekolah, universitas, nasional, dan internasional — dirangkum, terverifikasi,
+                    dan mudah dicari di satu tempat.</p>
+
+                <div class="hero-actions">
+                    <a href="#body"><button class="btn btn-primary">Jelajahi Lomba</button></a>
+                    <a href="#footer"><button class="btn btn-secondary">Kirim Info Lomba</button></a>
+                </div> <br>
+                <div style="margin-top:6px;color:var(--text-secondary);font-size:0.92rem;">Pilihan cepat: <strong
+                        style="color:var(--accent);">Sekolah</strong> • <strong
+                        style="color:var(--success);">Universitas</strong> • <strong
+                        style="color:var(--warning);">Nasional</strong></div>
+            </div>
+
+            <aside class="hero-card" aria-hidden="false">
+                <h3>Statistik Singkat</h3>
+                <p class="">Platform penyedia informasi lomba untuk pelajar dan mahasiswa.</p>
+                <div class="hero-stats">
+                    <div class="stat">📌 <strong>120+</strong> Lomba Aktif</div>
+                    <div class="stat">🎓 <strong>60</strong> Universitas</div>
+                    <div class="stat">🏫 <strong>80</strong> Sekolah</div>
+                    <div class="stat">🌍 <strong>15</strong> Event Nasional</div>
+                </div>
+                <p style="color:var(--text-secondary);font-size:0.85rem;margin-top:8px;">Gunakan kotak pencarian untuk
+                    menemukan lomba berdasarkan nama, penyelenggara, atau kategori.</p>
+            </aside>
+        </div>
+    </section>
+
+    <main id="body">
+        <h2 class="section-title">Daftar Lomba</h2>
+
+        <div data-aos="zoom-out-down" data-aos-duration="500" class="sections-columns">
+            <!-- Bagian 1 -->
+            <div class="section-column">
+                <div class="section-header">Sekolah & Pelajar</div>
+                <div class="competition-list">
+                    <div class="competition-card" onclick="openModal('Olimpiade Matematika Sekolah')">
+                        <span class="badge badge-school">Sekolah</span>
+                        <h4>Olimpiade Matematika Sekolah</h4>
+                        <p>Penyelenggara: Dinas Pendidikan Kota • Ringkasan singkat lomba.</p>
+                        <div class="card-footer">
+                            <span class="deadline">Deadline: 20 Mar 2026</span>
+                            <button class="btn btn-secondary" onclick="openModal('Olimpiade Matematika Sekolah')">Detail</button>
+                        </div>
+                    </div>
+                    <div class="competition-card" onclick="openModal('Lomba Debat Pelajar')">
+                        <span class="badge badge-school">Sekolah</span>
+                        <h4>Lomba Debat Pelajar</h4>
+                        <p>Penyelenggara: Komunitas Literasi • Topik aktual dan pengembangan retorika.</p>
+                        <div class="card-footer">
+                            <span class="deadline">Deadline: 2 Apr 2026</span>
+                            <button class="btn btn-secondary" onclick="openModal('Lomba Debat Pelajar')">Detail</button>
+                        </div>
+                    </div>
+                    <div class="competition-card" onclick="openModal('Festival Karya Tulis')">
+                        <span class="badge badge-school">Sekolah</span>
+                        <h4>Festival Karya Tulis</h4>
+                        <p>Penyelenggara: Perpustakaan Nasional • Kategori esai & penelitian singkat.</p>
+                        <div class="card-footer">
+                            <span class="deadline">Deadline: 15 Apr 2026</span>
+                            <button class="btn btn-secondary" onclick="openModal('Festival Karya Tulis')">Detail</button>
+                        </div>
+                    </div>
+                    <div class="competition-card" onclick="openModal('Turnamen Robotika SMP')">
+                        <span class="badge badge-school">Sekolah</span>
+                        <h4>Turnamen Robotika SMP</h4>
+                        <p>Penyelenggara: Himpunan Teknologi Edu • Tantangan otomasi dasar.</p>
+                        <div class="card-footer">
+                            <span class="deadline">Deadline: 28 Apr 2026</span>
+                            <button class="btn btn-secondary" onclick="openModal('Turnamen Robotika SMP')">Detail</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bagian 2 -->
+            <div class="section-column">
+                <div class="section-header">Universitas & Mahasiswa</div>
+                <div class="competition-list">
+                    <div class="competition-card" onclick="openModal('UI/UX Design Challenge')">
+                        <span class="badge badge-univ">Universitas</span>
+                        <h4>UI/UX Design Challenge</h4>
+                        <p>Penyelenggara: Fakultas Desain • Kasus studi perusahaan digital.</p>
+                        <div class="card-footer">
+                            <span class="deadline">Deadline: 5 Apr 2026</span>
+                            <button class="btn btn-secondary" onclick="openModal('UI/UX Design Challenge')">Detail</button>
+                        </div>
+                    </div>
+                    <div class="competition-card" onclick="openModal('Hackathon Kampus 48 Jam')">
+                        <span class="badge badge-univ">Universitas</span>
+                        <h4>Hackathon Kampus 48 Jam</h4>
+                        <p>Penyelenggara: Unit Kegiatan Mahasiswa • Tantangan pengembangan prototipe.</p>
+                        <div class="card-footer">
+                            <span class="deadline">Deadline: 18 Apr 2026</span>
+                            <button class="btn btn-secondary" onclick="openModal('Hackathon Kampus 48 Jam')">Detail</button>
+                        </div>
+                    </div>
+                    <div class="competition-card" onclick="openModal('Kompetisi Karya Ilmiah Mahasiswa')">
+                        <span class="badge badge-univ">Universitas</span>
+                        <h4>Kompetisi Karya Ilmiah</h4>
+                        <p>Penyelenggara: Asosiasi Penelitian Mahasiswa • Kategori riset terapan.</p>
+                        <div class="card-footer">
+                            <span class="deadline">Deadline: 1 Mei 2026</span>
+                            <button class="btn btn-secondary" onclick="openModal('Kompetisi Karya Ilmiah Mahasiswa')">Detail</button>
+                        </div>
+                    </div>
+                    <div class="competition-card" onclick="openModal('Kompetisi Startup Mahasiswa')">
+                        <span class="badge badge-univ">Universitas</span>
+                        <h4>Kompetisi Startup Mahasiswa</h4>
+                        <p>Penyelenggara: Inkubator Bisnis Kampus • Presentasi & pitching.</p>
+                        <div class="card-footer">
+                            <span class="deadline">Deadline: 20 Mei 2026</span>
+                            <button class="btn btn-secondary" onclick="openModal('Kompetisi Startup Mahasiswa')">Detail</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bagian 3 -->
+            <div class="section-column">
+                <div class="section-header">Kompetisi Nasional</div>
+                <div class="competition-list">
+                    <div class="competition-card" onclick="openModal('Innovative Technology Award')">
+                        <span class="badge badge-national">Nasional</span>
+                        <h4>Innovative Technology Award</h4>
+                        <p>Penyelenggara: Kementerian Riset • Program inovasi teknologi nasional.</p>
+                        <div class="card-footer">
+                            <span class="deadline">Deadline: 30 Apr 2026</span>
+                            <button class="btn btn-secondary" onclick="openModal('Innovative Technology Award')">Detail</button>
+                        </div>
+                    </div>
+                    <div class="competition-card" onclick="openModal('Lomba Karya Tulis Ilmiah Nasional')">
+                        <span class="badge badge-national">Nasional</span>
+                        <h4>Karya Tulis Ilmiah Nasional</h4>
+                        <p>Penyelenggara: Yayasan Riset Nasional • Untuk pelajar & mahasiswa.</p>
+                        <div class="card-footer">
+                            <span class="deadline">Deadline: 10 Mei 2026</span>
+                            <button class="btn btn-secondary" onclick="openModal('Lomba Karya Tulis Ilmiah Nasional')">Detail</button>
+                        </div>
+                    </div>
+                    <div class="competition-card" onclick="openModal('Festival Seni Budaya Nasional')">
+                        <span class="badge badge-national">Nasional</span>
+                        <h4>Festival Seni Budaya</h4>
+                        <p>Penyelenggara: Kemdikbud • Pertunjukan & lomba karya seni tradisional.</p>
+                        <div class="card-footer">
+                            <span class="deadline">Deadline: 25 Mei 2026</span>
+                            <button class="btn btn-secondary" onclick="openModal('Festival Seni Budaya Nasional')">Detail</button>
+                        </div>
+                    </div>
+                    <div class="competition-card" onclick="openModal('Kompetisi Esai Nasional')">
+                        <span class="badge badge-national">Nasional</span>
+                        <h4>Kompetisi Esai Nasional</h4>
+                        <p>Penyelenggara: Media Pendidikan • Topik kebijakan publik.</p>
+                        <div class="card-footer">
+                            <span class="deadline">Deadline: 8 Jun 2026</span>
+                            <button class="btn btn-secondary" onclick="openModal('Kompetisi Esai Nasional')">Detail</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bagian 4 -->
+            <div class="section-column">
+                <div class="section-header">Internasional & Terbuka</div>
+                <div class="competition-list">
+                    <div class="competition-card" onclick="openModal('Kontes Robot Internasional')">
+                        <span class="badge badge-national">Internasional</span>
+                        <h4>Kontes Robot Internasional</h4>
+                        <p>Penyelenggara: Komunitas Robotik Internasional • Tim dari berbagai negara.</p>
+                        <div class="card-footer">
+                            <span class="deadline">Deadline: 12 Jun 2026</span>
+                            <button class="btn btn-secondary" onclick="openModal('Kontes Robot Internasional')">Detail</button>
+                        </div>
+                    </div>
+                    <div class="competition-card" onclick="openModal('Global Coding Marathon')">
+                        <span class="badge badge-national">Internasional</span>
+                        <h4>Global Coding Marathon</h4>
+                        <p>Penyelenggara: Platform TechGlobal • Tantangan algoritma & integrasi.</p>
+                        <div class="card-footer">
+                            <span class="deadline">Deadline: 22 Jun 2026</span>
+                            <button class="btn btn-secondary" onclick="openModal('Global Coding Marathon')">Detail</button>
+                        </div>
+                    </div>
+                    <div class="competition-card" onclick="openModal('Design for Good')">
+                        <span class="badge badge-national">Internasional</span>
+                        <h4>Design for Good</h4>
+                        <p>Penyelenggara: NGO Internasional • Desain untuk solusi sosial.</p>
+                        <div class="card-footer">
+                            <span class="deadline">Deadline: 5 Jul 2026</span>
+                            <button class="btn btn-secondary" onclick="openModal('Design for Good')">Detail</button>
+                        </div>
+                    </div>
+                    <div class="competition-card" onclick="openModal('Open Innovation Challenge')">
+                        <span class="badge badge-national">Terbuka</span>
+                        <h4>Open Innovation Challenge</h4>
+                        <p>Penyelenggara: Korporasi & Inkubator • Solusi bisnis & teknologi.</p>
+                        <div class="card-footer">
+                            <span class="deadline">Deadline: 30 Jul 2026</span>
+                            <button class="btn btn-secondary" onclick="openModal('Open Innovation Challenge')">Detail</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div class="modal" id="detailModal">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeModal()">✕</span>
+            <h3 id="modalTitle">Detail Lomba</h3>
+            <p id="modalBody">Pilih sebuah lomba untuk melihat detail. Data dapat dihubungkan ke backend atau API.</p>
+        </div>
+    </div>
+
+    <footer data-aos="fade-up" data-aos-duration="500" id="footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <strong>LombaHub</strong>
+                <p>LombaHub adalah platform terpusat yang membantu pelajar, mahasiswa, dan penyelenggara menemukan dan
+                    membagikan informasi lomba secara terpercaya. Kami menampilkan ringkasan event, tenggat waktu, dan
+                    link pendaftaran untuk memudahkan pencarian.</p>
+                <br><br>
+                <p style="color:var(--text-secondary);font-size:0.85rem;margin-top:8px;">Butuh bantuan? Hubungi kami di
+                    <strong style="color:var(--accent)">support@lombahub.id</strong>
+                </p>
+            </div>
+
+            <div class="footer-links">
+                <strong>
+                    <a href="#top">Beranda</a>
+                    <a href="#body">Kategori Lomba</a>
+                    <a href="#top">Tentang Kami</a>
+                    <a href="#body">Kirim Info Lomba</a>
+                    <a href="#top">Kebijakan Privasi</a>
+                </strong>
+            </div>
+
+            <div class="footer-map">
+                <div class="footer-contact" id="about">
+                    <p><strong>Alamat Kantor</strong></p>
+                    <p>SMAK Santa Agnes Surabaya, Jl. Mendut, Surabaya</p>
+                    <p>Jam operasional: Senin–Jumat, 09:00–17:00</p>
+                </div>
+                <div class="map-embed" style="margin-top:10px;">
+                    <iframe
+                        src="https://www.google.com/maps?q=SMAK%20Santa%20Agnes%20Surabaya%20Jl%20Mendut&output=embed"
+                        loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+                <p style="color:var(--text-secondary);font-size:0.82rem;margin-top:8px;">© 2026 LombaHub — Farren Albert
+                    Widagdo</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        var competitionDetails = {
+            'Olimpiade Matematika Sekolah': {
+                organizer: 'Dinas Pendidikan Kota',
+                eligibility: 'Siswa SMP/SMA setempat',
+                prize: 'Sertifikat & beasiswa kecil',
+                deadline: '20 Mar 2026',
+                desc: 'Lomba matematika antar sekolah menengah dengan babak penyisihan dan final. Soal mencakup aljabar, geometri, dan logika.',
+                contact: 'olimpiade@dinaspendidikan.go.id',
+                register: '#'
+            },
+            'Lomba Debat Pelajar': {
+                organizer: 'Komunitas Literasi',
+                eligibility: 'Tim pelajar 3 orang',
+                prize: 'Piala & sertifikat',
+                deadline: '2 Apr 2026',
+                desc: 'Debat topik sosial dan kebijakan untuk mengasah kemampuan argumentasi dan retorika siswa.',
+                contact: 'debat@literasi.id',
+                register: '#'
+            },
+            'Festival Karya Tulis': {
+                organizer: 'Perpustakaan Nasional',
+                eligibility: 'Pelajar & mahasiswa',
+                prize: 'Publikasi & hadiah uang',
+                deadline: '15 Apr 2026',
+                desc: 'Kompetisi esai dan artikel ilmiah pendek dengan tema kebudayaan dan pendidikan.',
+                contact: 'karyatulis@perpusnas.go.id',
+                register: '#'
+            },
+            'Turnamen Robotika SMP': {
+                organizer: 'Himpunan Teknologi Edu',
+                eligibility: 'Tim SMP',
+                prize: 'Medali & toolkits robotika',
+                deadline: '28 Apr 2026',
+                desc: 'Lomba desain dan pemrograman robot sederhana untuk tantangan lintasan dan tugas otomatis.',
+                contact: 'robotika@hte.org',
+                register: '#'
+            },
+            'UI/UX Design Challenge': {
+                organizer: 'Fakultas Desain',
+                eligibility: 'Mahasiswa desain & TI',
+                prize: 'Magang & hadiah',
+                deadline: '5 Apr 2026',
+                desc: 'Desain antarmuka dan pengalaman pengguna berbasis studi kasus perusahaan digital.',
+                contact: 'design@fakultasdesain.ac.id',
+                register: '#'
+            },
+            'Hackathon Kampus 48 Jam': {
+                organizer: 'Unit Kegiatan Mahasiswa',
+                eligibility: 'Tim mahasiswa',
+                prize: 'Dana pengembangan & hadiah',
+                deadline: '18 Apr 2026',
+                desc: 'Hackathon pengembangan prototipe dalam 48 jam, fokus pada solusi praktis untuk masalah nyata.',
+                contact: 'hackathon@ukm.ac.id',
+                register: '#'
+            },
+            'Kompetisi Karya Ilmiah Mahasiswa': {
+                organizer: 'Asosiasi Penelitian Mahasiswa',
+                eligibility: 'Mahasiswa S1/S2',
+                prize: 'Dana penelitian & publikasi',
+                deadline: '1 Mei 2026',
+                desc: 'Presentasi riset terapan dengan panel juri akademisi dan industri.',
+                contact: 'karyailmiah@apm.id',
+                register: '#'
+            },
+            'Kompetisi Startup Mahasiswa': {
+                organizer: 'Inkubator Bisnis Kampus',
+                eligibility: 'Tim mahasiswa startup',
+                prize: 'Mentoring & modal awal',
+                deadline: '20 Mei 2026',
+                desc: 'Pitching dan akselerasi ide startup mahasiswa dengan bimbingan mentor bisnis.',
+                contact: 'startup@inkubator.ac.id',
+                register: '#'
+            },
+            'Innovative Technology Award': {
+                organizer: 'Kementerian Riset',
+                eligibility: 'Pelajar & mahasiswa',
+                prize: 'Dana inovasi & sertifikat',
+                deadline: '30 Apr 2026',
+                desc: 'Program inovasi teknologi tingkat nasional; pengajuan prototipe dan studi kasus.',
+                contact: 'innovate@ristek.go.id',
+                register: '#'
+            },
+            'Lomba Karya Tulis Ilmiah Nasional': {
+                organizer: 'Yayasan Riset Nasional',
+                eligibility: 'Pelajar & mahasiswa',
+                prize: 'Publikasi & hadiah uang',
+                deadline: '10 Mei 2026',
+                desc: 'Kompetisi menulis karya ilmiah dengan topik riset terapan dan solusi lokal.',
+                contact: 'ktn@yayasanriset.id',
+                register: '#'
+            },
+            'Festival Seni Budaya Nasional': {
+                organizer: 'Kemdikbud',
+                eligibility: 'Umum',
+                prize: 'Panggung nasional & hadiah',
+                deadline: '25 Mei 2026',
+                desc: 'Pertunjukan seni dan lomba karya seni tradisi dari berbagai daerah.',
+                contact: 'seni@kemdikbud.go.id',
+                register: '#'
+            },
+            'Kompetisi Esai Nasional': {
+                organizer: 'Media Pendidikan',
+                eligibility: 'Pelajar & mahasiswa',
+                prize: 'Publikasi & sertifikat',
+                deadline: '8 Jun 2026',
+                desc: 'Kompetisi esai bertema kebijakan publik dan pendidikan.',
+                contact: 'esai@mediapendidikan.id',
+                register: '#'
+            },
+            'Kontes Robot Internasional': {
+                organizer: 'Komunitas Robotik Internasional',
+                eligibility: 'Tim universitas & komunitas',
+                prize: 'Piala & sponsor',
+                deadline: '12 Jun 2026',
+                desc: 'Kompetisi robot tingkat internasional dengan tantangan multi-lintasan dan kolaborasi tim.',
+                contact: 'robot@intcommunity.org',
+                register: '#'
+            },
+            'Global Coding Marathon': {
+                organizer: 'Platform TechGlobal',
+                eligibility: 'Programmer & pelajar',
+                prize: 'Kontrak proyek & hadiah',
+                deadline: '22 Jun 2026',
+                desc: 'Maraton coding global dengan beberapa ronde dan soal algoritma serta integrasi API.',
+                contact: 'coding@techglobal.com',
+                register: '#'
+            },
+            'Design for Good': {
+                organizer: 'NGO Internasional',
+                eligibility: 'Desainer & tim',
+                prize: 'Implementasi proyek & penghargaan',
+                deadline: '5 Jul 2026',
+                desc: 'Desain solusi untuk isu sosial, berfokus pada dampak komunitas.',
+                contact: 'designforgood@ngo.org',
+                register: '#'
+            },
+            'Open Innovation Challenge': {
+                organizer: 'Korporasi & Inkubator',
+                eligibility: 'Tim terbuka',
+                prize: 'Kontrak POC & dana',
+                deadline: '30 Jul 2026',
+                desc: 'Tantangan inovasi terbuka untuk solusi bisnis dan teknologi; fase evaluasi dan pilot.',
+                contact: 'open@innovation.id',
+                register: '#'
+            }
+        };
+
+        function openModal(id) {
+            var modal = document.getElementById('detailModal');
+            var titleEl = document.getElementById('modalTitle');
+            var bodyEl = document.getElementById('modalBody');
+            var info = competitionDetails[id];
+            if (info) {
+                titleEl.textContent = id;
+                bodyEl.innerHTML = '<p style="color:var(--text-secondary);margin-bottom:8px;">' + info.desc + '</p>' +
+                    '<p><strong>Penyelenggara:</strong> ' + info.organizer + '</p>' +
+                    '<p><strong>Syarat:</strong> ' + info.eligibility + '</p>' +
+                    '<p><strong>Hadiah:</strong> ' + info.prize + '</p>' +
+                    '<p><strong>Deadline:</strong> ' + info.deadline + '</p>' +
+                    '<p style="margin-top:10px;"><a href="' + info.register + '" class="btn btn-primary" style="display:inline-block;">Daftar / Info Lengkap</a> &nbsp; <span style="color:var(--text-secondary);font-size:0.92rem;">Kontak: ' + info.contact + '</span></p>';
+            } else {
+                titleEl.textContent = id || 'Detail Lomba';
+                bodyEl.textContent = 'Deskripsi singkat untuk "' + (id || 'lomba') + '". Hubungkan ke backend untuk informasi lengkap.';
+            }
+            modal.classList.add('active');
+        }
+
+        function closeModal() {
+            document.getElementById('detailModal').classList.remove('active');
+        }
+
+        // Close modal when clicking outside content
+        document.getElementById('detailModal').addEventListener('click', function (e) {
+            if (e.target === this) closeModal();
+        });
+    </script>
+    <script>
+        AOS.init();
+    </script>
+</body>
+
+</html>
