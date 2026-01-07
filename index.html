@@ -42,6 +42,7 @@
             min-height: 100vh;
             display: flex;
             flex-direction: column;
+            overflow-x: hidden;
         }
 
         a {
@@ -511,7 +512,7 @@
            RESPONSIVE
         ====================== */
         @media (max-width: 900px) {
-            .hero {
+            .hero-inner {
                 grid-template-columns: 1fr;
             }
 
@@ -525,6 +526,83 @@
 
             .sections-columns {
                 grid-template-columns: repeat(2, 1fr);
+            }
+
+            nav ul {
+                flex-wrap: wrap;
+                gap: 12px;
+            }
+        }
+
+        /* Tweak layout specifically around common tablet/large-phone width ~756px */
+        @media (max-width: 756px) {
+            .hero-inner {
+                grid-template-columns: 1fr;
+                gap: 18px;
+                align-items: start;
+            }
+
+            .hero {
+                padding: 28px 14px;
+            }
+
+            .hero-text h1 {
+                font-size: 1.9rem;
+                line-height: 1.15;
+            }
+
+            .hero-text p {
+                font-size: 0.98rem;
+            }
+
+            .hero-actions {
+                display: flex;
+                flex-direction: column;
+                gap: 10px;
+                margin-bottom: 6px;
+            }
+
+            .hero-actions .btn {
+                width: 100%;
+                padding: 12px 16px;
+            }
+
+            .filters {
+                grid-template-columns: 1fr;
+                gap: 12px;
+                padding: 12px 16px;
+            }
+
+            main {
+                padding: 20px 16px 80px;
+            }
+
+            .sections-columns {
+                grid-template-columns: 1fr;
+                gap: 18px;
+                padding: 0 12px;
+            }
+
+            .navbar {
+                padding: 12px 16px;
+            }
+
+            .hero-card {
+                order: 2;
+            }
+
+            .hero-text {
+                order: 1;
+            }
+
+            .modal-content {
+                width: 95%;
+                max-width: 680px;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                padding: 18px 16px;
             }
         }
 
